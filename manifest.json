@@ -1,0 +1,17 @@
+{
+  "name": "Bilja Tunnel Pro",
+  "short_name": "Bilja Tunnel",
+  "description": "Bilja Tunnel Pro - Fast and secure VPN",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "IMG-20261220-WA0497.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

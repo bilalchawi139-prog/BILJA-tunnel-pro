@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilja Tunnel Pro</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0a0e2a;color:#fff;text-align:center;padding:20px}
+.logo{font-size:28px;font-weight:bold;margin:20px 0}
+.logo span{color:#7c5cff}
+.shield{font-size:80px;margin:20px 0}
+.status{font-size:18px;margin:10px;color:#ff5c5c}
+.status.on{color:#00ff9d}
+#btn{background:linear-gradient(45deg,#7c5cff,#00d4ff);border:none;color:#fff;font-size:22px;font-weight:bold;padding:20px 60px;border-radius:50px;cursor:pointer;margin:20px 0}
+.box{background:#1a1f45;border-radius:15px;padding:15px;margin:15px 0;text-align:right}
+.box h3{margin-bottom:10px}
+.server{display:flex;justify-content:space-between;padding:12px;background:#232a5a;border-radius:10px;margin:8px 0;cursor:pointer}
+.server.active{border:2px solid #00ff9d}
+.info{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:#aaa}
+</style>
+</head>
+<body>
+<div class="logo">Bilja <span>Tunnel Pro</span></div>
+<div class="shield" id="shield">🛡️</div>
+<div class="status" id="status">غير متصل - Disconnected</div>
+<button id="btn" onclick="toggle()">CONNECT</button>
+<div class="info"><span>السرعة: <b id="speed">0 Mbps</b></span><span>الوقت: <b id="time">00:00</b></span></div>
+<div class="box">
+<h3>🌍 السيرفرات - Servers</h3>
+<div class="server active" onclick="select(this,'المغرب - Morocco')">🇲🇦 المغرب - Morocco <span>12ms 🟢</span></div>
+<div class="server" onclick="select(this,'فرنسا - France')">🇫🇷 فرنسا - France <span>35ms 🟢</span></div>
+<div class="server" onclick="select(this,'أمريكا - USA')">🇺🇸 أمريكا - USA <span>78ms 🟡</span></div>
+<div class="server" onclick="select(this,'ألمانيا - Germany')">🇩🇪 ألمانيا - Germany <span>42ms 🟢</span></div>
+</div>
+<div class="box"><h3>السيرفر المختار</h3><p id="chosen">المغرب - Morocco</p></div>
+<p style="color:#888;font-size:12px;margin-top:20px">Bilja Tunnel Pro - اتصال سريع و آمن و خاص</p>
+<script>
+let connected=false,sec=0,timer;
+function toggle(){
+connected=!connected;
+document.getElementById('status').innerText=connected?'متصل - Connected':'غير متصل - Disconnected';
+document.getElementById('status').className=connected?'status on':'status';
+document.getElementById('btn').innerText=connected?'DISCONNECT':'CONNECT';
+document.getElementById('shield').innerText=connected?'✅':'🛡️';
+if(connected){document.getElementById('speed').innerText=Math.floor(Math.random()*80+40)+' Mbps';timer=setInterval(()=>{sec++;let m=String(Math.floor(sec/60)).padStart(2,'0');let s=String(sec%60).padStart(2,'0');document.getElementById('time').innerText=m+':'+s},1000)}else{clearInterval(timer);sec=0;document.getElementById('time').innerText='00:00';document.getElementById('speed').innerText='0 Mbps'}
+}
+function select(el,name){document.querySelectorAll('.server').forEach(s=>s.classList.remove('active'));el.classList.add('active');document.getElementById('chosen').innerText=name}
+</script>
+</body>
+</html>
